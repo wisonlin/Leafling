@@ -1,93 +1,226 @@
 ---
 layout: null
 permalink: /
-title: Make the apps you want on your iPhone
-description: Create personal apps in chat, find them in Apps, and use them inside Leafling on iPhone and iPad.
+seo_title: "Leafling — AI App Builder for iPhone & iPad | Personal Apps Connected to iOS"
+title: "Build personal iPhone apps in chat. Connected to your iPhone."
+description: "Create, run, and refine personal iPhone and iPad apps through chat with no coding required. Connect to Photos, Reminders, Speech, Calendar, OCR, and native iOS features with your permission."
+og_type: website
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title }} · Leafling</title>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>{{ page.seo_title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="{{ '/' | absolute_url }}">
-  <meta property="og:title" content="{{ page.title | escape }} · Leafling">
+  <meta property="og:title" content="{{ page.seo_title | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Leafling">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="{{ '/' | absolute_url }}">
-  <meta property="og:image" content="{{ '/assets/appicon.png' | absolute_url }}">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{{ page.title | escape }} · Leafling">
+  <meta property="og:image" content="{{ '/assets/og-leafling.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Leafling — AI App Builder for iPhone and iPad connected to native iOS features">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.seo_title | escape }}">
   <meta name="twitter:description" content="{{ page.description | escape }}">
-  <meta name="twitter:image" content="{{ '/assets/appicon.png' | absolute_url }}">
+  <meta name="twitter:image" content="{{ '/assets/og-leafling.png' | absolute_url }}">
   <link rel="icon" href="{{ '/assets/appicon.png' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/releases/1.5.6/site.css' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/appicon.png' | relative_url }}">
+  <meta name="apple-itunes-app" content="app-id=6762119069">
+  {% include structured-data.html %}
+  <link rel="stylesheet" href="{{ '/assets/seo-site.css' | relative_url }}">
 </head>
-<body class="cobalt-site">
-  <header class="site-header page-wrap">
-    <a class="wordmark" href="{{ '/' | relative_url }}">Leafling</a>
-    <nav aria-label="Main navigation">
-      <a href="#how-it-works">How it works</a>
-      <a href="{{ '/updates/native-personal-apps/' | relative_url }}">First app guide</a>
-      <a href="{{ '/support/' | relative_url }}">Support</a>
-    </nav>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/appicon.png' | relative_url }}" alt="Leafling app icon" width="32" height="32">
+        <span>Leafling</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{{ '/native-capabilities/' | relative_url }}">Native Capabilities</a>
+        <a href="{{ '/use-cases/photo-apps/' | relative_url }}">Use Cases</a>
+        <a href="{{ '/vs-apple-shortcuts/' | relative_url }}">vs. Shortcuts</a>
+        <a href="{{ '/faq/' | relative_url }}">FAQ</a>
+        <a href="{{ '/support/' | relative_url }}">Support</a>
+        <a class="nav-cta appStoreLink" href="https://apps.apple.com/us/app/leafling/id6762119069" target="_blank" rel="noopener">Get on App Store</a>
+      </nav>
+    </div>
   </header>
+
   <main>
-    <section class="hero page-wrap downloadButtonsContainer" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Make the apps you want <em>on your iPhone.</em></h1>
-        <p class="lede">Describe a personal tool in chat. Open it in Leafling, find it again in Apps, and ask for changes as you use it.</p>
-        <div class="actions">
-          <a id="download" class="store-button appStoreLink" href="https://apps.apple.com/us/app/leafling/id6762119069" target="_blank" rel="noopener">Download on the App Store</a>
-          <a class="guide-link" href="{{ '/updates/native-personal-apps/' | relative_url }}#try-photo-wall">Try Photo Wall <span aria-hidden="true">↗</span></a>
+    <section class="wrap hero downloadButtonsContainer" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">AI App Builder for iPhone &amp; iPad</p>
+        <h1 id="hero-title">Build your own apps in chat.<br><em>Connected to your iPhone.</em></h1>
+        <p class="lede">Describe a personal tool in plain language, run it right inside Leafling, and keep refining it as your routine evolves. Unlike ordinary web demos, your apps can connect to real iOS capabilities—Photos, Reminders, Speech, Calendar, OCR, Motion, and more—only when you tap and allow permission. No coding experience required.</p>
+        <div class="btn-row">
+          <a id="download" class="btn-primary appStoreLink" href="https://apps.apple.com/us/app/leafling/id6762119069" target="_blank" rel="noopener">Download Free on the App Store ↗</a>
+          <a class="btn-secondary" href="{{ '/native-capabilities/' | relative_url }}">Explore 56 Native Modules</a>
         </div>
-        <p class="fineprint">For iPhone and iPad. Try official examples before connecting AI.</p>
+        <p class="fineprint">Free to download · Try official examples &amp; Native API Demos before signing in · iOS 17+ &amp; iPadOS 17+</p>
       </div>
-      <figure class="hero-shot">
-        <img src="{{ '/assets/releases/1.5.6/apps-grid.png' | relative_url }}" alt="The Leafling Apps tab shows a packing checklist, timer, calendar, photo tool, and other saved tools with distinct icons." width="1290" height="2796" fetchpriority="high">
-        <figcaption>Saved tools in Apps</figcaption>
+      <figure class="hero-media">
+        <video controls playsinline preload="metadata" poster="{{ '/assets/native-relaunch/photo-wall-result.png' | relative_url }}" aria-label="Real Simulator recording: Leafling official Photo Wall example reads permitted photos via iOS limited Photos access, saves a copy, and reopens from Apps">
+          <source src="{{ '/assets/native-relaunch/photo-wall-demo.mp4' | relative_url }}" type="video/mp4">
+          <track kind="captions" src="{{ '/assets/native-relaunch/photo-wall-demo.vtt' | relative_url }}" srclang="en" label="English" default>
+        </video>
+        <figcaption>Official Photo Wall example reading permitted photos via iOS Photos access, saved and reopened from Apps (Simulator test recording).</figcaption>
       </figure>
     </section>
 
-    <section class="steps-band" id="how-it-works" aria-labelledby="steps-title">
-      <div class="page-wrap">
-        <h2 id="steps-title">From an idea to a tool you can reopen.</h2>
-        <div class="steps-layout">
-          <figure><img class="app-shot" src="{{ '/assets/releases/1.5.6/chat-to-checklist.png' | relative_url }}" alt="The same green Packing Checklist icon appears on the saved result in chat." width="1290" height="2796" loading="lazy"><figcaption>Example chat with a saved tool</figcaption></figure>
-          <ol>
-            <li><strong>Ask for one app.</strong><p>Start with a job you do often. Describe the screen and what you need it to do.</p></li>
-            <li><strong>Open the saved result.</strong><p>Use the app card in chat, then check that the buttons and results work for you.</p></li>
-            <li><strong>Use it from Apps.</strong><p>Find the same tool by its icon and reopen it. To change it, return to its chat.</p></li>
-          </ol>
-          <figure><img class="app-shot" src="{{ '/assets/releases/1.5.6/packing-checklist.png' | relative_url }}" alt="The Packing Checklist tool is open in Leafling with two items checked." width="1290" height="2796" loading="lazy"><figcaption>Sample packing checklist</figcaption></figure>
+    <section class="section section-band" id="how-it-works" aria-labelledby="steps-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="steps-title">From one sentence in chat to a reusable iPhone tool</h2>
+          <p>Chat directly to get quick answers from your permitted data, or turn any workflow into a dedicated app with its own icon in Apps—and keep improving it anytime.</p>
         </div>
-        <p class="fineprint">Example shown with sample data. AI chat and edits need internet and an AI connection in Settings.</p>
-        <a class="guide-link" href="{{ '/updates/native-personal-apps/' | relative_url }}#first-app">Follow the first app guide <span aria-hidden="true">↗</span></a>
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge">Step 01 · Chat</span>
+            <h3>Describe what you want</h3>
+            <p>Explain the interface, buttons, and phone features you need in everyday language—no Xcode, no Swift, and no cloud deployment setup.</p>
+          </article>
+          <article class="card">
+            <span class="badge">Step 02 · Native Bridge</span>
+            <h3>Connect to your iPhone with permission</h3>
+            <p>Generated apps use Leafling’s native iOS JSON Bridge to work with Photos, Reminders, Voice, Calendar, OCR, and sensors after you tap and grant access.</p>
+          </article>
+          <article class="card">
+            <span class="badge">Step 03 · Keep &amp; Evolve</span>
+            <h3>Reopen from Apps &amp; iterate safely</h3>
+            <p>Keep your finished tools on device in Apps. Return to chat anytime to add filters, change layouts, or roll back to a previous saved version.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="page-wrap phone-section" aria-labelledby="photo-title">
-      <div>
-        <h2 id="photo-title">Try a tool with Photos.</h2>
-        <p class="lede">Photo Wall starts with samples. When you choose to load your own photos, it works within the access you allow. Save a copy to open it again from Apps.</p>
-        <a class="guide-link" href="{{ '/updates/native-personal-apps/' | relative_url }}#try-photo-wall">Open the Photo Wall walkthrough <span aria-hidden="true">↗</span></a>
+    <section class="section" aria-labelledby="use-cases-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="use-cases-title">What people build with Leafling on iPhone</h2>
+          <p>Start from ready-made examples in Discover or ask AI to build a tool tailored to your exact routine.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge">Photos &amp; Vision</span>
+            <h3>Personal Photo Apps</h3>
+            <p>Build a custom recent-week photo wall, browse permitted memories, run on-device text recognition (OCR), or review favorites within iOS limited access.</p>
+            <a class="card-link" href="{{ '/use-cases/photo-apps/' | relative_url }}">Photo app guide &amp; prompts →</a>
+          </article>
+          <article class="card">
+            <span class="badge">Speech &amp; EventKit</span>
+            <h3>Voice Notes &amp; Reminders</h3>
+            <p>Dictate quick ideas, clean up notes, listen with system speech, and add, complete, or reschedule Apple Reminders after reviewing a native confirmation sheet.</p>
+            <a class="card-link" href="{{ '/use-cases/voice-reminders/' | relative_url }}">Voice &amp; reminders guide →</a>
+          </article>
+          <article class="card">
+            <span class="badge">Daily Workflows</span>
+            <h3>Personal Micro-Apps &amp; Trackers</h3>
+            <p>Create lightweight habit counters, English practice helpers, classroom name pickers, step coaches, or document scanners that open in one tap.</p>
+            <a class="card-link" href="{{ '/use-cases/personal-tools/' | relative_url }}">Personal tools guide →</a>
+          </article>
+        </div>
       </div>
-      <div class="phone-note">
-        <h3>Tools work inside Leafling</h3>
-        <p>Supported actions can use features such as Photos and Reminders with your permission. Review and confirm a change before Leafling writes a reminder.</p>
-        <a href="{{ '/privacypolicy/' | relative_url }}#photos-and-reminders-156">Read the permission details</a>
+    </section>
+
+    <section class="section section-band" aria-labelledby="native-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="native-title">Real iOS capabilities—not just static web pages</h2>
+          <p>Leafling bridges your HTML, CSS, and JavaScript personal apps to native Apple frameworks while keeping iOS permission prompts and write confirmations strictly under your control.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>56 Native Bridge Namespaces</h3>
+            <p>Photos, Camera, Document Scanner, Microphone &amp; Speech Recognition, Text-to-Speech, Vision OCR, Reminders, Calendar, Contacts, Location, Motion &amp; Pedometer Steps, Face ID, PDF Inspection, Haptics, Notifications, Foreground Bluetooth Discovery, and Local Storage.</p>
+            <a class="card-link" href="{{ '/native-capabilities/' | relative_url }}">See the complete native capabilities guide →</a>
+          </article>
+          <article class="card">
+            <h3>Two-Pane Workspace &amp; Private Sharing</h3>
+            <p>Browse Chats, Apps, and Discover side-by-side on iPad and wide screens. Share a personal tool one-to-one as a <code>.leafling</code> file—imported apps always open in safe Private Preview with sample data until you explicitly turn on real device access.</p>
+            <a class="card-link" href="{{ '/vs-apple-shortcuts/' | relative_url }}">Compare Leafling vs. Apple Shortcuts →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="trust-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="trust-title">Transparent pricing, privacy &amp; boundaries</h2>
+          <p>Everything you should know before downloading.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Free to begin, one-time Pro</h3>
+            <p>Download free and save up to <strong>3 created or imported apps</strong>. Trying official examples and editing an existing app use zero extra slots. Optional <strong>Leafling Pro ($1.99 one-time)</strong> expands saved-app room and restores via Apple Account.</p>
+          </article>
+          <article class="card">
+            <h3>Bring your own AI connection</h3>
+            <p>Connect your existing <strong>ChatGPT account</strong> or your own <strong>OpenAI API key</strong> in Settings. AI requests require internet and follow your account’s limits and billing; Leafling Pro does not sell AI credits or subscriptions.</p>
+          </article>
+          <article class="card">
+            <h3>Runs locally inside Leafling</h3>
+            <p>Conversations, app files, and version history stay on your device. Personal apps run inside Leafling rather than as standalone App Store binaries—ideal for private personal tools and fast experimentation.</p>
+          </article>
+        </div>
+        <div class="btn-row">
+          <a class="btn-primary appStoreLink" href="https://apps.apple.com/us/app/leafling/id6762119069" target="_blank" rel="noopener">Get Leafling on the App Store ↗</a>
+          <a class="btn-secondary" href="{{ '/faq/' | relative_url }}">Read Full FAQ</a>
+          <a class="btn-secondary" href="{{ '/updates/native-personal-apps/' | relative_url }}">First App Walkthrough</a>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="page-wrap site-footer">
-    <span>Leafling</span>
-    <nav aria-label="Help">
-      <a href="{{ '/changelog/' | relative_url }}">What’s New</a>
-      <a href="{{ '/support/' | relative_url }}">Support</a>
-      <a href="{{ '/privacypolicy/' | relative_url }}">Privacy</a>
-    </nav>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="{{ '/' | relative_url }}">
+            <img src="{{ '/assets/appicon.png' | relative_url }}" alt="Leafling icon" width="28" height="28">
+            <span>Leafling</span>
+          </a>
+          <p style="margin-top:10px;max-width:34ch">Build personal iPhone &amp; iPad apps through chat, connected to real iOS capabilities with your permission.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Use Cases</h3>
+          <ul>
+            <li><a href="{{ '/use-cases/photo-apps/' | relative_url }}">Personal Photo Apps</a></li>
+            <li><a href="{{ '/use-cases/voice-reminders/' | relative_url }}">Voice &amp; Reminders</a></li>
+            <li><a href="{{ '/use-cases/personal-tools/' | relative_url }}">Daily Personal Tools</a></li>
+            <li><a href="{{ '/updates/native-personal-apps/' | relative_url }}">First App Guide</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="{{ '/native-capabilities/' | relative_url }}">Native Capabilities</a></li>
+            <li><a href="{{ '/vs-apple-shortcuts/' | relative_url }}">vs. Apple Shortcuts</a></li>
+            <li><a href="{{ '/faq/' | relative_url }}">FAQ</a></li>
+            <li><a href="{{ '/changelog/' | relative_url }}">What’s New</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Help &amp; Legal</h3>
+          <ul>
+            <li><a href="{{ '/support/' | relative_url }}">Support</a></li>
+            <li><a href="{{ '/privacypolicy/' | relative_url }}">Privacy Policy</a></li>
+            <li><a class="appStoreLink" href="https://apps.apple.com/us/app/leafling/id6762119069" target="_blank" rel="noopener">App Store ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Leafling · Personal apps run inside Leafling on iPhone and iPad.</span>
+        <span>Contact: <a href="mailto:limwihing@gmail.com">limwihing@gmail.com</a></span>
+      </div>
+    </div>
   </footer>
   {% include web-analytics.html %}
 </body>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.review_only %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
+  {% assign seo_title = page.seo_title | default: page.title | append: ' | Leafling' %}
+  {% if page.seo_title %}{% assign seo_title = page.seo_title %}{% endif %}
+  {% assign seo_description = page.description | default: site.app_description %}
+  {% assign social_image = page.social_image | default: site.social_image | default: '/assets/og-leafling.png' %}
+  <title>{{ seo_title | escape }}</title>
+  <meta name="description" content="{{ seo_description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ seo_title | escape }}">
+  <meta property="og:description" content="{{ seo_description | escape }}">
+  <meta property="og:type" content="{{ page.og_type | default: 'article' }}">
+  <meta property="og:site_name" content="Leafling">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ social_image | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Leafling — AI App Builder for iPhone and iPad connected to native iOS features">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ seo_title | escape }}">
+  <meta name="twitter:description" content="{{ seo_description | escape }}">
+  <meta name="twitter:image" content="{{ social_image | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/appicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/appicon.png' | relative_url }}">
+  {% if site.enable_smart_app_banner and site.ios_app_id %}
+  <meta name="apple-itunes-app" content="app-id={{ site.ios_app_id }}">
+  {% endif %}
+  {% include structured-data.html %}
+  <link rel="stylesheet" href="{{ '/assets/seo-site.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/appicon.png' | relative_url }}" alt="Leafling icon" width="32" height="32">
+        <span>Leafling</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{{ '/native-capabilities/' | relative_url }}" {% if page.url == '/native-capabilities/' %}aria-current="page"{% endif %}>Native Capabilities</a>
+        <a href="{{ '/use-cases/photo-apps/' | relative_url }}" {% if page.url contains '/use-cases/' %}aria-current="page"{% endif %}>Use Cases</a>
+        <a href="{{ '/vs-apple-shortcuts/' | relative_url }}" {% if page.url == '/vs-apple-shortcuts/' %}aria-current="page"{% endif %}>vs. Shortcuts</a>
+        <a href="{{ '/faq/' | relative_url }}" {% if page.url == '/faq/' %}aria-current="page"{% endif %}>FAQ</a>
+        <a href="{{ '/support/' | relative_url }}" {% if page.url == '/support/' %}aria-current="page"{% endif %}>Support</a>
+        <a class="nav-cta appStoreLink" href="https://apps.apple.com/us/app/leafling/id6762119069" target="_blank" rel="noopener">Get on App Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="article-wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">Leafling</a>
+        <span aria-hidden="true">/</span>
+        {% if page.breadcrumb_parent_name %}
+          <a href="{{ page.breadcrumb_parent_url | relative_url }}">{{ page.breadcrumb_parent_name }}</a>
+          <span aria-hidden="true">/</span>
+        {% endif %}
+        <span aria-current="page">{{ page.title }}</span>
+      </nav>
+
+      <header class="article-header">
+        {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+        <h1>{{ page.h1 | default: page.title }}</h1>
+        <p class="lede">{{ page.description }}</p>
+        <p class="article-meta">Applies to Leafling 1.5.8 on iPhone &amp; iPad · Updated {{ page.date_modified | default: 'December 16, 2026' }}</p>
+      </header>
+
+      <div class="prose">
+        {{ content }}
+      </div>
+
+      <section class="cta-box downloadButtonsContainer" aria-label="Download Leafling">
+        <h2>Try Leafling on your iPhone or iPad</h2>
+        <p>Download free and explore built-in examples (Photo Wall, Voice Note, Leave Reminder, Step Coach, and Native API Demos) before connecting ChatGPT or your OpenAI API key.</p>
+        <div class="btn-row">
+          <a class="btn-primary appStoreLink" href="https://apps.apple.com/us/app/leafling/id6762119069" target="_blank" rel="noopener">Download on the App Store ↗</a>
+          <a class="btn-secondary" href="{{ '/updates/native-personal-apps/' | relative_url }}">Read the First App Guide</a>
+        </div>
+      </section>
+
+      <section class="related-box" aria-label="Explore more guides">
+        <h2>Explore more about Leafling</h2>
+        <div class="related-links">
+          <a href="{{ '/native-capabilities/' | relative_url }}">iPhone Native Capabilities<span>See how the JSON Bridge connects personal apps to iOS SDKs.</span></a>
+          <a href="{{ '/use-cases/photo-apps/' | relative_url }}">Personal Photo Apps<span>Build custom photo walls and library tools within your iOS permission scope.</span></a>
+          <a href="{{ '/use-cases/voice-reminders/' | relative_url }}">Voice Notes &amp; Reminders Apps<span>Dictate ideas, read aloud, and confirm updates to Apple Reminders.</span></a>
+          <a href="{{ '/vs-apple-shortcuts/' | relative_url }}">Leafling vs. Apple Shortcuts<span>An honest look at when to use each tool on iPhone.</span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="{{ '/' | relative_url }}">
+            <img src="{{ '/assets/appicon.png' | relative_url }}" alt="Leafling icon" width="28" height="28">
+            <span>Leafling</span>
+          </a>
+          <p style="margin-top:10px;max-width:34ch">Build personal iPhone &amp; iPad apps through chat, connected to real iOS capabilities with your permission.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Use Cases</h3>
+          <ul>
+            <li><a href="{{ '/use-cases/photo-apps/' | relative_url }}">Personal Photo Apps</a></li>
+            <li><a href="{{ '/use-cases/voice-reminders/' | relative_url }}">Voice &amp; Reminders</a></li>
+            <li><a href="{{ '/use-cases/personal-tools/' | relative_url }}">Daily Personal Tools</a></li>
+            <li><a href="{{ '/updates/native-personal-apps/' | relative_url }}">First App Guide</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="{{ '/native-capabilities/' | relative_url }}">Native Capabilities</a></li>
+            <li><a href="{{ '/vs-apple-shortcuts/' | relative_url }}">vs. Apple Shortcuts</a></li>
+            <li><a href="{{ '/faq/' | relative_url }}">FAQ</a></li>
+            <li><a href="{{ '/changelog/' | relative_url }}">What’s New</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Help &amp; Legal</h3>
+          <ul>
+            <li><a href="{{ '/support/' | relative_url }}">Support</a></li>
+            <li><a href="{{ '/privacypolicy/' | relative_url }}">Privacy Policy</a></li>
+            <li><a class="appStoreLink" href="https://apps.apple.com/us/app/leafling/id6762119069" target="_blank" rel="noopener">App Store ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Leafling · Personal apps run locally inside Leafling on iOS &amp; iPadOS.</span>
+        <span>Questions? <a href="mailto:limwihing@gmail.com">limwihing@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+  {% include web-analytics.html %}
+</body>
+</html>

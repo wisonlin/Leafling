@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wisonlin.github.io/Leafling/sitemap.xml

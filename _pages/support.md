@@ -10,7 +10,7 @@ Need help with Leafling? Use this page to find setup notes and contact support.
 
 New to Leafling? Try an example, then learn how to create and reopen your own tool.
 
-<a href="{{ "/updates/native-personal-apps/" | relative_url }}" target="_self" style="display:inline-flex;align-items:center;min-height:44px">Open the first app guide</a>
+<nav aria-label="Quick links" style="display:flex;flex-wrap:wrap;gap:4px 18px"><a href="{{ "/updates/native-personal-apps/" | relative_url }}" style="display:inline-flex;align-items:center;min-height:44px">First app guide</a><a href="{{ "/native-capabilities/" | relative_url }}" style="display:inline-flex;align-items:center;min-height:44px">Native capabilities</a><a href="{{ "/vs-apple-shortcuts/" | relative_url }}" style="display:inline-flex;align-items:center;min-height:44px">Leafling vs. Shortcuts</a><a href="{{ "/faq/" | relative_url }}" style="display:inline-flex;align-items:center;min-height:44px">Full FAQ</a></nav>
 
 <h2 id="getting-started">Getting started</h2>
 

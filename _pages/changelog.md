@@ -6,6 +6,20 @@ include_in_header: true
 
 # What's New
 
+## December 5, 2026 — Version 1.5.8 (US)
+
+- Unfold wide screens or use iPad to browse Chats, Apps, and Discover in a two-pane side-by-side workspace.
+- Keep your chat list visible while reading or writing, or collapse the sidebar to give a running personal app more room.
+- Fold or resize smoothly without losing your open chat draft or active app preview.
+
+[Explore native capabilities]({{ '/native-capabilities/' | relative_url }}) · [Read the FAQ]({{ '/faq/' | relative_url }})
+
+## December 3, 2026 — Version 1.5.7 (US)
+
+- Unified Pi runtime for chat, app creation, and iterative editing, with checkpoint recovery if a build is interrupted.
+- Expanded native iOS Bridge coverage to 56 namespaces and 130 public methods, including PDF inspection, Document Scanner, foreground Bluetooth broadcast discovery, custom haptics, pedometer step history, and Contacts/Calendar/Reminders system editors.
+- Added Discover **Native API Demos** (6 capability packs + Shared API Explorer) so you can inspect native calls in Private Preview before granting real permissions.
+
 ## November 17, 2026 — Version 1.5.6 (US)
 
 - Find your saved tools by clearer icons and more varied colors. The same icon appears in its chat and in Apps.

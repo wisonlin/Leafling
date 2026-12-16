@@ -1,5 +1,5 @@
 # Page title
-page_title: Leafling — Personal App Builder for iPhone & iPad
+page_title: Leafling — AI App Builder for iPhone & iPad
 url: https://wisonlin.github.io
 baseurl: /Leafling
 
@@ -11,10 +11,11 @@ playstore_link:
 presskit_download_link:
 
 app_icon: assets/appicon.png
+social_image: /assets/og-leafling.png
 app_name: Leafling
 app_price: Free
-app_description: Make personal web apps on iPhone and iPad with Leafling. Try examples free, then use your existing ChatGPT account to create tools that run inside Leafling.
-enable_smart_app_banner: false
+app_description: Build personal iPhone and iPad apps through chat, connect them to native iOS features with permission, and keep improving them inside Leafling.
+enable_smart_app_banner: true
 
 # Information About Yourself
 your_name: Wison Lin
@@ -96,6 +97,8 @@ exclude:
   - LICENSE
   - README.md
   - CNAME
+  - assets/photo-wall
+  - assets/build-your-app
 
 collections:
   pages:

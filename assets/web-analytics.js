@@ -6,7 +6,19 @@
   var cfg;
   try { cfg = JSON.parse(node.textContent); } catch (_) { return; }
   var settings = cfg.analytics || {}, registry = cfg.registry || {};
-  var allowedPaths = ['/Leafling/', '/Leafling/support/', '/Leafling/privacypolicy/', '/Leafling/changelog/', '/Leafling/updates/native-personal-apps/'];
+  var allowedPaths = [
+    '/Leafling/',
+    '/Leafling/support/',
+    '/Leafling/privacypolicy/',
+    '/Leafling/changelog/',
+    '/Leafling/updates/native-personal-apps/',
+    '/Leafling/native-capabilities/',
+    '/Leafling/use-cases/photo-apps/',
+    '/Leafling/use-cases/voice-reminders/',
+    '/Leafling/use-cases/personal-tools/',
+    '/Leafling/vs-apple-shortcuts/',
+    '/Leafling/faq/'
+  ];
   if (!settings.enabled || location.protocol !== 'https:' || location.hostname !== 'wisonlin.github.io' ||
       allowedPaths.indexOf(location.pathname) === -1) return;
   var params = new URLSearchParams(location.search);
