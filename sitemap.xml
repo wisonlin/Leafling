@@ -14,6 +14,11 @@ layout: null
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>{{ '/prompt-builder/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>{{ '/native-capabilities/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.9</priority>
@@ -22,6 +27,11 @@ layout: null
     <loc>{{ '/iphone-vibe-coding/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ '/ipad-app-builder/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>{{ '/use-cases/photo-apps/' | absolute_url }}</loc>
@@ -39,7 +49,22 @@ layout: null
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>{{ '/use-cases/document-scanner-pdf/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>{{ '/use-cases/private-notes-face-id/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ '/use-cases/calendar-leave-reminder/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ '/use-cases/step-counter-pedometer/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.85</priority>
   </url>
@@ -50,6 +75,11 @@ layout: null
   </url>
   <url>
     <loc>{{ '/vs-apple-shortcuts/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ '/vs-scriptable/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.85</priority>
   </url>

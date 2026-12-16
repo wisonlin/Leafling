@@ -1,0 +1,321 @@
+---
+layout: seo
+permalink: /prompt-builder/
+title: "Interactive iPhone App Prompt Builder"
+seo_title: "Free iPhone App Prompt Builder — Native iOS Capabilities | Leafling"
+h1: "Build a Ready-to-Run Personal iPhone App Prompt"
+eyebrow: "Free Interactive Tool"
+description: "Pick your personal tool archetype, toggle native iOS features (Photos, OCR, Voice, Reminders, Calendar, Face ID, Pedometer), and generate a copy-ready Leafling prompt in 5 languages."
+schema_type: Article
+date_published: 2026-12-16
+date_modified: 2026-12-16
+---
+
+<p>Choose what you want your personal iPhone tool to do and which <strong>native iOS Bridge capabilities</strong> it should connect to. Copy the prompt into Leafling chat, share the spec URL with a friend, or tap <strong>Open in Leafling</strong> on iPhone to load it directly as an editable draft.</p>
+
+<div class="pb-shell" id="prompt-builder">
+  <div class="pb-controls">
+    <div class="pb-group">
+      <label class="pb-label" for="pb-lang">Output Language</label>
+      <select id="pb-lang" class="pb-select">
+        <option value="en">English</option>
+        <option value="zh-Hans">简体中文</option>
+        <option value="zh-Hant">繁體中文</option>
+        <option value="ja">日本語</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+
+    <div class="pb-group">
+      <span class="pb-label">1. Starting Archetype</span>
+      <div class="pb-chips" id="pb-archetypes">
+        <button type="button" class="pb-chip is-active" data-arch="photo">Photo Organizer</button>
+        <button type="button" class="pb-chip" data-arch="voice">Voice &amp; Reminders</button>
+        <button type="button" class="pb-chip" data-arch="receipt">Receipt OCR Log</button>
+        <button type="button" class="pb-chip" data-arch="vault">Face ID Private Notes</button>
+        <button type="button" class="pb-chip" data-arch="schedule">Calendar Routine</button>
+        <button type="button" class="pb-chip" data-arch="steps">Step Goal Tracker</button>
+      </div>
+    </div>
+
+    <div class="pb-group">
+      <span class="pb-label">2. Native iOS Features (User-Tap Permissioned)</span>
+      <div class="pb-caps" id="pb-caps">
+        <label class="pb-cap"><input type="checkbox" value="photos" checked> <span>Photos Library</span><code>photos.listAssets</code></label>
+        <label class="pb-cap"><input type="checkbox" value="camera"> <span>Camera</span><code>camera.pickPhoto</code></label>
+        <label class="pb-cap"><input type="checkbox" value="ocr"> <span>On-Device OCR</span><code>ocr.recognize</code></label>
+        <label class="pb-cap"><input type="checkbox" value="docscan"> <span>Document Scanner</span><code>document.scan</code></label>
+        <label class="pb-cap"><input type="checkbox" value="speech"> <span>Voice Dictation</span><code>speech.recognize</code></label>
+        <label class="pb-cap"><input type="checkbox" value="tts"> <span>Read Aloud</span><code>tts.speak</code></label>
+        <label class="pb-cap"><input type="checkbox" value="reminders"> <span>Apple Reminders</span><code>reminder.add</code></label>
+        <label class="pb-cap"><input type="checkbox" value="calendar"> <span>Calendar Events</span><code>calendar.getEvents</code></label>
+        <label class="pb-cap"><input type="checkbox" value="faceid"> <span>Face ID Lock</span><code>biometrics.authenticate</code></label>
+        <label class="pb-cap"><input type="checkbox" value="location"> <span>Current Location</span><code>location.getCurrent</code></label>
+        <label class="pb-cap"><input type="checkbox" value="pedometer"> <span>Daily Steps</span><code>pedometer.get</code></label>
+        <label class="pb-cap"><input type="checkbox" value="notify"> <span>Local Alert</span><code>notify.schedule</code></label>
+      </div>
+    </div>
+
+    <div class="pb-group">
+      <label class="pb-label" for="pb-layout">3. Interface Layout</label>
+      <select id="pb-layout" class="pb-select">
+        <option value="grid">Visual Card / Photo Grid</option>
+        <option value="single">One-Tap Focused Action Card</option>
+        <option value="list">Searchable List with Filter Chips</option>
+      </select>
+    </div>
+
+    <div class="pb-group">
+      <label class="pb-label" for="pb-twist">4. Optional Personal Twist</label>
+      <input id="pb-twist" class="pb-input" type="text" maxlength="160" placeholder="e.g., Add a Favorites-only toggle and CSV export button">
+    </div>
+  </div>
+
+  <div class="pb-output-wrap">
+    <div class="pb-preview-card">
+      <div class="pb-preview-top">
+        <span class="idea-tag">Live Spec Preview</span>
+        <span class="pb-safe-badge">Local Storage · Tap-to-Authorize</span>
+      </div>
+      <h3 id="pb-preview-title">Photo Organizer</h3>
+      <div class="pb-preview-pills" id="pb-preview-pills"></div>
+      <label class="pb-label" for="pb-result" style="margin-top:12px;">Generated Leafling Prompt</label>
+      <textarea id="pb-result" class="pb-textarea" rows="8" readonly></textarea>
+      <div class="idea-actions" style="margin-top:12px;">
+        <button type="button" class="btn-primary" id="pb-copy-prompt">Copy Prompt</button>
+        <a class="btn-open" id="pb-open-leafling" href="#">Open in Leafling</a>
+        <button type="button" class="btn-copy" id="pb-copy-link">Copy Shareable Link</button>
+      </div>
+      <p class="fineprint" style="margin-top:10px;">Opening in Leafling loads this text as an editable draft in Chats—it never sends automatically. Don’t have Leafling yet? <a class="appStoreLink" href="https://apps.apple.com/us/app/leafling/id6762119069" target="_blank" rel="noopener">Download free on the App Store ↗</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ARCHETYPES = {
+    photo: {
+      title: { en: "Personal Photo Organizer", "zh-Hans": "专属照片整理墙", "zh-Hant": "專屬照片整理牆", ja: "個人用写真ウォール", es: "Organizador Personal de Fotos" },
+      caps: ["photos"],
+      layout: "grid",
+      base: {
+        en: "Build a personal Photo Organizer app for my recent iPhone photos with a local favorites toggle and quick sorting",
+        "zh-Hans": "帮我做一个专属 iPhone 照片整理 App，支持浏览近期授权照片、本地点爱心收藏和快速筛选",
+        "zh-Hant": "幫我做一個專屬 iPhone 照片整理 App，支援瀏覽近期授權照片、本機點愛心收藏與快速篩選",
+        ja: "最近のiPhone写真を整理できる個人用フォトアプリを作って。ローカルお気に入り登録と絞り込み機能を入れて",
+        es: "Crea una mini app personal para organizar mis fotos recientes del iPhone con favoritos locales y filtro rápido"
+      }
+    },
+    voice: {
+      title: { en: "Voice-to-Reminders Helper", "zh-Hans": "语音转提醒事项助手", "zh-Hant": "語音轉提醒事項助手", ja: "音声リマインダー作成", es: "Notas de Voz a Recordatorios" },
+      caps: ["speech", "reminders"],
+      layout: "single",
+      base: {
+        en: "Create a Voice-to-Reminders helper where I can dictate errands, edit titles and due dates, and save confirmed items",
+        "zh-Hans": "做一个语音转提醒助手：我可以口述待办事项，编辑标题和截止时间，确认后保存",
+        "zh-Hant": "做一個語音轉提醒助手：我可以口述待辦事項，編輯標題與到期時間，確認後儲存",
+        ja: "音声で用事を吹き込み、タイトルや期限を編集して確認後に保存できる音声リマインダーアプリを作って",
+        es: "Crea una app de voz a recordatorios para dictar pendientes, editar título y fecha, y guardar tras confirmar"
+      }
+    },
+    receipt: {
+      title: { en: "Private Receipt OCR Tracker", "zh-Hans": "本机小票 OCR 记账本", "zh-Hant": "本機收據 OCR 記帳本", ja: "端末内レシートOCR家計簿", es: "Registro Privado de Recibos OCR" },
+      caps: ["camera", "ocr"],
+      layout: "list",
+      base: {
+        en: "Build a private Receipt Expense Tracker that lets me capture receipts, review extracted merchant and amount, and view monthly category totals",
+        "zh-Hans": "做一个本机隐私小票记账本，支持拍照识别商户和金额、手动核对后按分类统计月度总支出",
+        "zh-Hant": "做一個本機隱私收據記帳本，支援拍照辨識商家與金額、手動核對後按分類統計每月支出",
+        ja: "レシートを撮影して店名と金額を確認・修正でき、カテゴリ別の月間合計をローカル管理できる家計簿アプリを作って",
+        es: "Crea un registro privado de recibos para capturar tickets, verificar comercio y monto, y ver totales mensuales por categoría"
+      }
+    },
+    vault: {
+      title: { en: "Face ID Private Notes Vault", "zh-Hans": "面容 ID 私密笔记本", "zh-Hant": "Face ID 私密筆記本", ja: "Face IDロック付きメモ帳", es: "Notas Privadas con Face ID" },
+      caps: ["faceid"],
+      layout: "list",
+      base: {
+        en: "Make a minimal private notes vault locked on open with custom color tags, instant search, and a quick Lock Now button",
+        "zh-Hans": "做一个极简私密笔记本，打开前先验证身份，支持彩色标签、即时搜索和一键立即上锁按钮",
+        "zh-Hant": "做一個極簡私密筆記本，開啟前先驗證身分，支援彩色標籤、即時搜尋與一鍵立即上鎖按鈕",
+        ja: "開く前に本人確認し、カラータグ・検索・即時ロックボタンを備えたシンプルなプライベートメモ帳を作って",
+        es: "Crea una bóveda minimalista de notas privadas con desbloqueo al abrir, etiquetas de color, búsqueda y botón de bloqueo inmediato"
+      }
+    },
+    schedule: {
+      title: { en: "Calendar Leave Reminder", "zh-Hans": "日程出发前检查板", "zh-Hant": "行程出發前檢查板", ja: "予定前チェックリスト", es: "Lista Previa a Tu Próxima Cita" },
+      caps: ["calendar", "notify"],
+      layout: "single",
+      base: {
+        en: "Build a Leave Reminder board that highlights my next appointment today alongside an editable pre-departure checklist",
+        "zh-Hans": "做一个出发提醒看板，高亮展示我今天的下一场日程，并配一份可编辑的出门前检查清单",
+        "zh-Hant": "做一個出發提醒看板，醒目顯示今天的下一場行程，並搭配可編輯的出門前檢查清單",
+        ja: "今日の次の予定を強調表示し、編集可能な出発前チェックリストを並べたリマインダーアプリを作って",
+        es: "Crea un tablero de salida que destaque mi próxima cita de hoy junto a una lista editable antes de salir"
+      }
+    },
+    steps: {
+      title: { en: "Daily Step Goal Garden", "zh-Hans": "每日步数目标花园", "zh-Hant": "每日步數目標花園", ja: "毎日の歩数ゴール記録", es: "Jardín de Meta Diaria de Pasos" },
+      caps: ["pedometer"],
+      layout: "single",
+      base: {
+        en: "Create a calm daily step tracker that syncs today's step count on tap, displays a progress ring toward my custom goal, and keeps a streak log",
+        "zh-Hans": "做一个清爽的每日步数目标工具，点击同步当日步数，用进度环展示目标完成度并记录连续达标天数",
+        "zh-Hant": "做一個清爽的每日步數目標工具，點擊同步當日步數，用進度環顯示目標達成率並記錄連續天數",
+        ja: "タップで今日の歩数を読み込み、カスタム目標への進捗リングと継続日数をローカル保存する歩数アプリを作って",
+        es: "Crea un rastreador diario de pasos que sincronice mis pasos al tocar, muestre un anillo de progreso hacia mi meta y guarde mi racha"
+      }
+    }
+  };
+
+  var CAP_LABELS = {
+    photos: { en: "iOS Photos library (photos.listAssets)", "zh-Hans": "iOS 相册读取（photos.listAssets）", "zh-Hant": "iOS 相簿讀取（photos.listAssets）", ja: "iOS写真ライブラリ（photos.listAssets）", es: "Fotos de iOS (photos.listAssets)" },
+    camera: { en: "iPhone Camera (camera.pickPhoto)", "zh-Hans": "iPhone 相机拍摄（camera.pickPhoto）", "zh-Hant": "iPhone 相機拍攝（camera.pickPhoto）", ja: "iPhoneカメラ（camera.pickPhoto）", es: "Cámara del iPhone (camera.pickPhoto)" },
+    ocr: { en: "on-device Vision OCR (ocr.recognize)", "zh-Hans": "本机 Vision OCR 识字（ocr.recognize）", "zh-Hant": "本機 Vision OCR 識字（ocr.recognize）", ja: "端末内Vision OCR（ocr.recognize）", es: "OCR local Vision (ocr.recognize)" },
+    docscan: { en: "iOS Document Scanner (document.scan)", "zh-Hans": "系统文档扫描（document.scan）", "zh-Hant": "系統文件掃描（document.scan）", ja: "書類スキャナ（document.scan）", es: "Escáner de documentos (document.scan)" },
+    speech: { en: "iOS Speech dictation (speech.recognize)", "zh-Hans": "iOS 语音转文字（speech.recognize）", "zh-Hant": "iOS 語音轉文字（speech.recognize）", ja: "音声認識（speech.recognize）", es: "Dictado de voz (speech.recognize)" },
+    tts: { en: "native Read Aloud (tts.speak)", "zh-Hans": "系统语音朗读（tts.speak）", "zh-Hant": "系統語音朗讀（tts.speak）", ja: "音声読み上げ（tts.speak）", es: "Lectura en voz alta (tts.speak)" },
+    reminders: { en: "Apple Reminders with confirmation (reminder.add)", "zh-Hans": "写入 Apple 提醒事项前原生确认（reminder.add）", "zh-Hant": "寫入 Apple 提醒事項前原生確認（reminder.add）", ja: "確認付きAppleリマインダー保存（reminder.add）", es: "Recordatorios de Apple con confirmación (reminder.add)" },
+    calendar: { en: "iOS Calendar events (calendar.getEvents)", "zh-Hans": "读取 iOS 日历日程（calendar.getEvents）", "zh-Hant": "讀取 iOS 行事曆行程（calendar.getEvents）", ja: "カレンダー予定取得（calendar.getEvents）", es: "Eventos del Calendario (calendar.getEvents)" },
+    faceid: { en: "Face ID / Touch ID lock (biometrics.authenticate)", "zh-Hans": "Face ID / Touch ID 生物锁（biometrics.authenticate）", "zh-Hant": "Face ID / Touch ID 生物鎖（biometrics.authenticate）", ja: "Face ID / Touch IDロック（biometrics.authenticate）", es: "Bloqueo Face ID / Touch ID (biometrics.authenticate)" },
+    location: { en: "current GPS location on tap (location.getCurrent)", "zh-Hans": "点击获取当前 GPS 位置（location.getCurrent）", "zh-Hant": "點擊取得目前 GPS 位置（location.getCurrent）", ja: "タップ時の現在地取得（location.getCurrent）", es: "Ubicación GPS actual al tocar (location.getCurrent)" },
+    pedometer: { en: "iPhone Pedometer steps (pedometer.get)", "zh-Hans": "iPhone 计步器步数（pedometer.get）", "zh-Hant": "iPhone 計步器步數（pedometer.get）", ja: "歩数計データ（pedometer.get）", es: "Podómetro del iPhone (pedometer.get)" },
+    notify: { en: "local reminder alerts (notify.schedule)", "zh-Hans": "本地提醒通知（notify.schedule）", "zh-Hant": "本機提醒通知（notify.schedule）", ja: "ローカル通知（notify.schedule）", es: "Notificaciones locales (notify.schedule)" }
+  };
+
+  var LAYOUT_COPY = {
+    grid: { en: "Use a clean mobile card/photo grid layout.", "zh-Hans": "界面采用清爽的卡片/网格布局。", "zh-Hant": "介面採用清爽的卡片/網格版面。", ja: "見やすいカード／グリッドレイアウトにして。", es: "Usa una cuadrícula limpia de tarjetas." },
+    single: { en: "Keep a focused single-screen layout with one primary action button.", "zh-Hans": "界面保持单屏聚焦布局，突出一个主操作大按钮。", "zh-Hant": "介面保持單頁聚焦配置，突出一個主操作大按鈕。", ja: "メインの操作ボタンが目立つシンプルな1画面構成にして。", es: "Mantén un diseño enfocado de una pantalla con un botón principal claro." },
+    list: { en: "Use a searchable list layout with quick filter chips at the top.", "zh-Hans": "界面采用带顶部快捷筛选标签和搜索栏的列表布局。", "zh-Hant": "介面採用附頂部快速篩選標籤與搜尋列的清單版面。", ja: "上部にフィルターチップと検索バーを備えたリスト形式にして。", es: "Usa una lista con búsqueda y etiquetas de filtro rápidas arriba." }
+  };
+
+  var SAFETY_TAIL = {
+    en: "Wait until I tap an explicit action button before requesting any iOS permission, confirm before writing to system apps, and save all my app state in local on-device storage.",
+    "zh-Hans": "请在我明确点击操作按钮后再请求对应 iOS 系统权限，写入系统数据前弹出确认，并将所有个人记录保存在本机本地存储中。",
+    "zh-Hant": "請在我明確點擊操作按鈕後再請求對應 iOS 系統權限，寫入系統資料前跳出確認，並將所有個人紀錄儲存在本機本地儲存中。",
+    ja: "iOS権限は必ずボタンを押したときにのみリクエストし、システム書き込み前に確認を挟み、データはすべて端末のローカルストレージに保存して。",
+    es: "Espera a que toque un botón explícito antes de pedir permisos de iOS, pide confirmación antes de escribir en apps del sistema y guarda todos los datos localmente en el dispositivo."
+  };
+
+  var activeArch = "photo";
+  var langEl = document.getElementById("pb-lang");
+  var layoutEl = document.getElementById("pb-layout");
+  var twistEl = document.getElementById("pb-twist");
+  var resultEl = document.getElementById("pb-result");
+  var titleEl = document.getElementById("pb-preview-title");
+  var pillsEl = document.getElementById("pb-preview-pills");
+  var openEl = document.getElementById("pb-open-leafling");
+  var copyBtn = document.getElementById("pb-copy-prompt");
+  var shareBtn = document.getElementById("pb-copy-link");
+  var archBtns = Array.prototype.slice.call(document.querySelectorAll("#pb-archetypes .pb-chip"));
+  var capBoxes = Array.prototype.slice.call(document.querySelectorAll("#pb-caps input[type=checkbox]"));
+
+  function selectedCaps() {
+    return capBoxes.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+  }
+
+  function render() {
+    var lang = langEl.value;
+    var arch = ARCHETYPES[activeArch] || ARCHETYPES.photo;
+    var caps = selectedCaps();
+    var layout = layoutEl.value;
+    var twist = twistEl.value.trim();
+
+    titleEl.textContent = arch.title[lang] || arch.title.en;
+    pillsEl.innerHTML = "";
+    caps.forEach(function (key) {
+      var span = document.createElement("span");
+      span.className = "pb-pill";
+      span.textContent = key;
+      pillsEl.appendChild(span);
+    });
+    if (!caps.length) {
+      var none = document.createElement("span");
+      none.className = "pb-pill";
+      none.textContent = "local storage only";
+      pillsEl.appendChild(none);
+    }
+
+    var parts = [arch.base[lang] + (lang === "en" || lang === "es" ? "." : "。")];
+    if (caps.length) {
+      var capNames = caps.map(function (k) { return CAP_LABELS[k][lang]; }).join(lang === "en" || lang === "es" ? ", " : "、");
+      if (lang === "en") parts.push("Connect these native iOS capabilities: " + capNames + ".");
+      else if (lang === "zh-Hans") parts.push("连接以下 iOS 原生能力：" + capNames + "。");
+      else if (lang === "zh-Hant") parts.push("連接以下 iOS 原生能力：" + capNames + "。");
+      else if (lang === "ja") parts.push("次のiOSネイティブ機能を連携：" + capNames + "。");
+      else parts.push("Conecta estas funciones nativas de iOS: " + capNames + ".");
+    }
+    parts.push(LAYOUT_COPY[layout][lang]);
+    if (twist) {
+      if (lang === "en") parts.push("Extra request: " + twist + ".");
+      else if (lang === "zh-Hans") parts.push("额外需求：" + twist + "。");
+      else if (lang === "zh-Hant") parts.push("額外需求：" + twist + "。");
+      else if (lang === "ja") parts.push("追加リクエスト：" + twist + "。");
+      else parts.push("Detalle extra: " + twist + ".");
+    }
+    parts.push(SAFETY_TAIL[lang]);
+
+    var prompt = parts.join(" ");
+    resultEl.value = prompt;
+    openEl.href = "leafling://prompt?text=" + encodeURIComponent(prompt);
+  }
+
+  archBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeArch = btn.getAttribute("data-arch");
+      archBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      var preset = ARCHETYPES[activeArch];
+      capBoxes.forEach(function (cb) { cb.checked = preset.caps.indexOf(cb.value) !== -1; });
+      layoutEl.value = preset.layout;
+      render();
+    });
+  });
+
+  [langEl, layoutEl].forEach(function (el) { el.addEventListener("change", render); });
+  twistEl.addEventListener("input", render);
+  capBoxes.forEach(function (cb) { cb.addEventListener("change", render); });
+
+  function copyText(text, btn, defaultLabel) {
+    function done() {
+      btn.textContent = "Copied!";
+      setTimeout(function () { btn.textContent = defaultLabel; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  copyBtn.addEventListener("click", function () { copyText(resultEl.value, copyBtn, "Copy Prompt"); });
+  shareBtn.addEventListener("click", function () {
+    var payload = { a: activeArch, l: langEl.value, y: layoutEl.value, c: selectedCaps(), t: twistEl.value.trim() };
+    var shareUrl = location.origin + location.pathname + "#spec=" + encodeURIComponent(JSON.stringify(payload));
+    copyText(shareUrl, shareBtn, "Copy Shareable Link");
+  });
+
+  // Hydrate shared #spec= URL if present
+  if (location.hash.indexOf("#spec=") === 0) {
+    try {
+      var parsed = JSON.parse(decodeURIComponent(location.hash.slice(6)));
+      if (parsed.a && ARCHETYPES[parsed.a]) {
+        activeArch = parsed.a;
+        archBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-arch") === activeArch); });
+      }
+      if (parsed.l) langEl.value = parsed.l;
+      if (parsed.y) layoutEl.value = parsed.y;
+      if (Array.isArray(parsed.c)) {
+        capBoxes.forEach(function (cb) { cb.checked = parsed.c.indexOf(cb.value) !== -1; });
+      }
+      if (typeof parsed.t === "string") twistEl.value = parsed.t.slice(0, 160);
+    } catch (_) {}
+  }
+  render();
+})();
+</script>

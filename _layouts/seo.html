@@ -43,11 +43,10 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="{{ '/ideas/' | relative_url }}" {% if page.url == '/ideas/' %}aria-current="page"{% endif %}>Ideas</a>
+        <a href="{{ '/prompt-builder/' | relative_url }}" {% if page.url == '/prompt-builder/' %}aria-current="page"{% endif %}>Prompt Builder</a>
         <a href="{{ '/native-capabilities/' | relative_url }}" {% if page.url == '/native-capabilities/' %}aria-current="page"{% endif %}>Native Capabilities</a>
-        <a href="{{ '/use-cases/photo-apps/' | relative_url }}" {% if page.url contains '/use-cases/' %}aria-current="page"{% endif %}>Use Cases</a>
         <a href="{{ '/vs-apple-shortcuts/' | relative_url }}" {% if page.url == '/vs-apple-shortcuts/' %}aria-current="page"{% endif %}>vs. Shortcuts</a>
         <a href="{{ '/faq/' | relative_url }}" {% if page.url == '/faq/' %}aria-current="page"{% endif %}>FAQ</a>
-        <a href="{{ '/support/' | relative_url }}" {% if page.url == '/support/' %}aria-current="page"{% endif %}>Support</a>
         <a class="nav-cta appStoreLink" href="https://apps.apple.com/us/app/leafling/id6762119069" target="_blank" rel="noopener">Get on App Store</a>
       </nav>
     </div>
@@ -111,10 +110,14 @@
           <h3>Use Cases</h3>
           <ul>
             <li><a href="{{ '/ideas/' | relative_url }}">12 App Ideas &amp; Prompts</a></li>
+            <li><a href="{{ '/prompt-builder/' | relative_url }}">Interactive Prompt Builder</a></li>
             <li><a href="{{ '/use-cases/photo-apps/' | relative_url }}">Personal Photo Apps</a></li>
             <li><a href="{{ '/use-cases/voice-reminders/' | relative_url }}">Voice &amp; Reminders</a></li>
             <li><a href="{{ '/use-cases/receipt-scanner-ocr/' | relative_url }}">Receipt Scanner &amp; OCR</a></li>
+            <li><a href="{{ '/use-cases/document-scanner-pdf/' | relative_url }}">Document Scanner &amp; OCR</a></li>
             <li><a href="{{ '/use-cases/private-notes-face-id/' | relative_url }}">Face ID Private Notes</a></li>
+            <li><a href="{{ '/use-cases/calendar-leave-reminder/' | relative_url }}">Calendar Leave Reminder</a></li>
+            <li><a href="{{ '/use-cases/step-counter-pedometer/' | relative_url }}">Private Step Tracker</a></li>
             <li><a href="{{ '/use-cases/personal-tools/' | relative_url }}">Daily Personal Tools</a></li>
           </ul>
         </div>
@@ -123,7 +126,9 @@
           <ul>
             <li><a href="{{ '/native-capabilities/' | relative_url }}">Native Capabilities</a></li>
             <li><a href="{{ '/iphone-vibe-coding/' | relative_url }}">Vibe Coding on iPhone</a></li>
+            <li><a href="{{ '/ipad-app-builder/' | relative_url }}">iPad Two-Pane Studio</a></li>
             <li><a href="{{ '/vs-apple-shortcuts/' | relative_url }}">vs. Apple Shortcuts</a></li>
+            <li><a href="{{ '/vs-scriptable/' | relative_url }}">vs. Scriptable</a></li>
             <li><a href="{{ '/updates/native-personal-apps/' | relative_url }}">First App Guide</a></li>
             <li><a href="{{ '/faq/' | relative_url }}">FAQ</a></li>
             <li><a href="{{ '/changelog/' | relative_url }}">What’s New</a></li>

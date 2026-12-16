@@ -14,14 +14,20 @@
 ## Key Pages
 - [Home](https://wisonlin.github.io/Leafling/): Overview of Leafling, native iOS examples, and how it works
 - [Interactive App Ideas & Prompt Gallery](https://wisonlin.github.io/Leafling/ideas/): 12 copyable 1-sentence prompts mapped to native iOS Bridge methods
+- [Interactive iPhone App Prompt Builder](https://wisonlin.github.io/Leafling/prompt-builder/): Free 5-language interactive tool to assemble custom native iOS app prompts and shareable spec URLs
 - [Native iOS Capabilities](https://wisonlin.github.io/Leafling/native-capabilities/): Full explanation of the 56-namespace iOS SDK to JSON Bridge and permission model
 - [Vibe Coding on iPhone](https://wisonlin.github.io/Leafling/iphone-vibe-coding/): How mobile personal app building compares with desktop/cloud AI app builders
+- [AI App Builder for iPad](https://wisonlin.github.io/Leafling/ipad-app-builder/): Two-pane iPadOS workspace for chatting and running personal apps side by side
 - [Personal Photo Apps](https://wisonlin.github.io/Leafling/use-cases/photo-apps/): Custom photo walls and media tools using iOS PhotoKit permissions
 - [Voice Notes & Reminders](https://wisonlin.github.io/Leafling/use-cases/voice-reminders/): Dictation, text-to-speech, and confirmed Apple Reminders writes
 - [Receipt Scanner & OCR Tracker](https://wisonlin.github.io/Leafling/use-cases/receipt-scanner-ocr/): Private on-device OCR receipt capture and local expense tracking
+- [Document Scanner & Text Extractor](https://wisonlin.github.io/Leafling/use-cases/document-scanner-pdf/): Native VisionKit document camera and Apple Vision OCR locally on iPhone
 - [Face ID Private Notes](https://wisonlin.github.io/Leafling/use-cases/private-notes-face-id/): Biometric-gated personal notes stored locally on iPhone
+- [Calendar Leave Reminder](https://wisonlin.github.io/Leafling/use-cases/calendar-leave-reminder/): Custom pre-departure checklists paired with Apple Calendar events and local alerts
+- [Private Step Counter & Goal Tracker](https://wisonlin.github.io/Leafling/use-cases/step-counter-pedometer/): Ad-free iPhone walking goal app powered by Core Motion pedometer data
 - [Daily Personal Tools](https://wisonlin.github.io/Leafling/use-cases/personal-tools/): Leave reminders, step goals, packing lists, and lightweight custom tools
 - [Leafling vs. Apple Shortcuts](https://wisonlin.github.io/Leafling/vs-apple-shortcuts/): Honest comparison of when to use Leafling vs. Shortcuts
+- [Leafling vs. Scriptable](https://wisonlin.github.io/Leafling/vs-scriptable/): Comparing chat-built visual personal apps with hand-coding JavaScript on iPhone
 - [FAQ](https://wisonlin.github.io/Leafling/faq/): Pricing, ChatGPT/API key setup, privacy, permissions, and limitations
 - [Support](https://wisonlin.github.io/Leafling/support/): Setup guide and support contact (limwihing@gmail.com)
 - [Privacy Policy](https://wisonlin.github.io/Leafling/privacypolicy/): Local storage, AI request handling, and opt-in analytics disclosure
