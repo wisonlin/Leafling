@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ page.lang | default: 'en' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,11 +11,12 @@
   <title>{{ seo_title | escape }}</title>
   <meta name="description" content="{{ seo_description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% include hreflang.html %}
   <meta property="og:title" content="{{ seo_title | escape }}">
   <meta property="og:description" content="{{ seo_description | escape }}">
   <meta property="og:type" content="{{ page.og_type | default: 'article' }}">
   <meta property="og:site_name" content="Leafling">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{{ page.og_locale | default: 'en_US' }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ social_image | absolute_url }}">
   <meta property="og:image:width" content="1200">
@@ -41,6 +42,7 @@
         <span>Leafling</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
+        <a href="{{ '/ideas/' | relative_url }}" {% if page.url == '/ideas/' %}aria-current="page"{% endif %}>Ideas</a>
         <a href="{{ '/native-capabilities/' | relative_url }}" {% if page.url == '/native-capabilities/' %}aria-current="page"{% endif %}>Native Capabilities</a>
         <a href="{{ '/use-cases/photo-apps/' | relative_url }}" {% if page.url contains '/use-cases/' %}aria-current="page"{% endif %}>Use Cases</a>
         <a href="{{ '/vs-apple-shortcuts/' | relative_url }}" {% if page.url == '/vs-apple-shortcuts/' %}aria-current="page"{% endif %}>vs. Shortcuts</a>
@@ -108,27 +110,32 @@
         <div class="footer-col">
           <h3>Use Cases</h3>
           <ul>
+            <li><a href="{{ '/ideas/' | relative_url }}">12 App Ideas &amp; Prompts</a></li>
             <li><a href="{{ '/use-cases/photo-apps/' | relative_url }}">Personal Photo Apps</a></li>
             <li><a href="{{ '/use-cases/voice-reminders/' | relative_url }}">Voice &amp; Reminders</a></li>
+            <li><a href="{{ '/use-cases/receipt-scanner-ocr/' | relative_url }}">Receipt Scanner &amp; OCR</a></li>
+            <li><a href="{{ '/use-cases/private-notes-face-id/' | relative_url }}">Face ID Private Notes</a></li>
             <li><a href="{{ '/use-cases/personal-tools/' | relative_url }}">Daily Personal Tools</a></li>
-            <li><a href="{{ '/updates/native-personal-apps/' | relative_url }}">First App Guide</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h3>Product</h3>
           <ul>
             <li><a href="{{ '/native-capabilities/' | relative_url }}">Native Capabilities</a></li>
+            <li><a href="{{ '/iphone-vibe-coding/' | relative_url }}">Vibe Coding on iPhone</a></li>
             <li><a href="{{ '/vs-apple-shortcuts/' | relative_url }}">vs. Apple Shortcuts</a></li>
+            <li><a href="{{ '/updates/native-personal-apps/' | relative_url }}">First App Guide</a></li>
             <li><a href="{{ '/faq/' | relative_url }}">FAQ</a></li>
             <li><a href="{{ '/changelog/' | relative_url }}">What’s New</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Help &amp; Legal</h3>
+          <h3>Help &amp; Languages</h3>
           <ul>
             <li><a href="{{ '/support/' | relative_url }}">Support</a></li>
             <li><a href="{{ '/privacypolicy/' | relative_url }}">Privacy Policy</a></li>
             <li><a class="appStoreLink" href="https://apps.apple.com/us/app/leafling/id6762119069" target="_blank" rel="noopener">App Store ↗</a></li>
+            <li class="lang-links"><a href="{{ '/' | relative_url }}" hreflang="en">EN</a> · <a href="{{ '/zh-hans/' | relative_url }}" hreflang="zh-Hans">简体</a> · <a href="{{ '/zh-hant/' | relative_url }}" hreflang="zh-Hant">繁體</a> · <a href="{{ '/ja/' | relative_url }}" hreflang="ja">日本語</a> · <a href="{{ '/es/' | relative_url }}" hreflang="es">ES</a></li>
           </ul>
         </div>
       </div>

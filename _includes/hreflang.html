@@ -1,0 +1,8 @@
+{% if page.is_localized_home %}
+  <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="zh-Hans" href="{{ '/zh-hans/' | absolute_url }}">
+  <link rel="alternate" hreflang="zh-Hant" href="{{ '/zh-hant/' | absolute_url }}">
+  <link rel="alternate" hreflang="ja" href="{{ '/ja/' | absolute_url }}">
+  <link rel="alternate" hreflang="es" href="{{ '/es/' | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+{% endif %}

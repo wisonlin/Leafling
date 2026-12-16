@@ -6,67 +6,96 @@ layout: null
   <url>
     <loc>{{ '/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>{{ '/ideas/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>{{ '/native-capabilities/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ '/iphone-vibe-coding/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>{{ '/use-cases/photo-apps/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>{{ '/use-cases/voice-reminders/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ '/use-cases/receipt-scanner-ocr/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ '/use-cases/private-notes-face-id/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>{{ '/use-cases/personal-tools/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>{{ '/vs-apple-shortcuts/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>{{ '/faq/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>{{ '/updates/native-personal-apps/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>{{ '/zh-hans/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ '/zh-hant/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ '/ja/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ '/es/' | absolute_url }}</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>{{ '/support/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>{{ '/changelog/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>{{ '/privacypolicy/' | absolute_url }}</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 </urlset>

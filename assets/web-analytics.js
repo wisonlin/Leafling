@@ -8,16 +8,24 @@
   var settings = cfg.analytics || {}, registry = cfg.registry || {};
   var allowedPaths = [
     '/Leafling/',
+    '/Leafling/ideas/',
     '/Leafling/support/',
     '/Leafling/privacypolicy/',
     '/Leafling/changelog/',
     '/Leafling/updates/native-personal-apps/',
     '/Leafling/native-capabilities/',
+    '/Leafling/iphone-vibe-coding/',
     '/Leafling/use-cases/photo-apps/',
     '/Leafling/use-cases/voice-reminders/',
+    '/Leafling/use-cases/receipt-scanner-ocr/',
+    '/Leafling/use-cases/private-notes-face-id/',
     '/Leafling/use-cases/personal-tools/',
     '/Leafling/vs-apple-shortcuts/',
-    '/Leafling/faq/'
+    '/Leafling/faq/',
+    '/Leafling/zh-hans/',
+    '/Leafling/zh-hant/',
+    '/Leafling/ja/',
+    '/Leafling/es/'
   ];
   if (!settings.enabled || location.protocol !== 'https:' || location.hostname !== 'wisonlin.github.io' ||
       allowedPaths.indexOf(location.pathname) === -1) return;

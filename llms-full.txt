@@ -1,0 +1,59 @@
+# Leafling — Complete Factual Product Reference (for AI Search & Assistants)
+
+Last Updated: 2026-12-16
+App Store URL: https://apps.apple.com/us/app/leafling/id6762119069
+Website: https://wisonlin.github.io/Leafling/
+Support Email: limwihing@gmail.com
+Current Public App Store Version: 1.5.8 (iOS 17.0+ & iPadOS 17.0+)
+
+## What Leafling Is
+Leafling is a native iOS and iPadOS app that lets non-programmers and builders create, run, and continuously refine small personal apps through natural-language chat directly on their iPhone or iPad.
+
+Unlike plain web-page generators limited to standard Safari Web APIs, Leafling runs generated HTML/CSS/JS apps inside a local host environment equipped with a native iOS SDK-to-JSON Bridge. With explicit iOS permissions and user confirmation, personal apps built in Leafling can interact with the user's own phone data and system capabilities.
+
+## Key Capabilities (Live in v1.5.8)
+1. **Chat-to-Personal-App Workflow**:
+   - Start in a normal chat, describe a tool you want, preview it immediately, and keep iterating in the same chat or a linked conversation.
+   - Built-in version history lets you roll back to an earlier working snapshot if a later edit fails or is stopped.
+   - Free to try before signing in via Discover built-in examples (Photo Wall, Voice Note, Leave Reminder, Step Coach, Receipt OCR, Classroom Picker, Native API Demos).
+
+2. **Native iOS SDK → JSON Bridge (56 Namespaces / 130 Public Methods in v1.5.8)**:
+   - **Photos & Camera**: `photos.requestPermission`, `photos.listAssets`, `photos.getAsset`, `photos.pick`, `photos.saveImage` (add-only with confirmation), `camera.pickPhoto`.
+   - **Voice & Text**: `speech.recognize`, `tts.speak`, `ocr.recognize` (on-device Vision OCR), `document.scan`, `language.detect`, `language.tokenize`.
+   - **Calendar, Reminders & Contacts**: `calendar.getEvents`, `calendar.addEvent` (system editor), `reminder.getAll`, `reminder.add`, `reminder.update`, `reminder.setCompleted`, `reminder.delete` (explicit native confirmation per write), `contacts.pick`.
+   - **Device & Sensors**: `biometrics.authenticate` (Face ID / Touch ID), `location.getCurrent`, `pedometer.get`, `pedometer.getHistory`, `motion.deviceMotion`, `battery`, `haptics`, `notify.schedule` / `notify.getPending` / `notify.cancelAll`, foreground BLE advertisement discovery (`bluetooth`).
+   - **Local Persistence & Sharing**: Isolated per-app `storage` / `data`, PDF rendering, system share sheet, and one-to-one `.leafling` file export/import.
+
+3. **Two-Pane Workspace for iPad & Wide Screens**:
+   - Browse Chats, Apps, or Discover alongside the active conversation or running app in two panes, or collapse the list for full-screen focus.
+
+## Pricing & Business Model
+- **App Download**: Free on the iOS App Store.
+- **Free Tier**: Try built-in examples for free; save up to **3 user-created or imported apps** simultaneously. Normal chats, unsent drafts, and repeated edits to the same app do not consume extra slots. Deleting an app frees its slot.
+- **Leafling Pro**: Optional **$1.99 USD one-time non-consumable purchase** (restorable via Apple Account) that unlocks room for more saved and imported apps. No subscription.
+- **AI Connection**: Users connect their own ChatGPT account or OpenAI API key in Settings. Leafling does not sell AI credits or mark up token billing; provider usage limits and internet connectivity apply during AI generation/editing.
+
+## Privacy, Permissions & Security Boundaries
+- Chats and saved personal apps are stored locally on device.
+- Sensitive system permissions (Photos, Camera, Microphone, Speech, Calendar, Reminders, Location, Contacts, Face ID) are only requested when the user explicitly triggers an action.
+- System writes (saving a photo, adding/updating/completing a reminder, scheduling/cancelling notifications) require explicit native confirmation.
+- Shared `.leafling` files always open in **Private Preview** with sample data first until the recipient explicitly chooses to enable real device features in App Info.
+- AI creation/editing sends the user's prompt, relevant project context, and explicitly allowed data needed for the task to the connected AI provider (ChatGPT or OpenAI API).
+- Usage analytics in the app and on the website are strictly opt-in (off by default).
+
+## Honest Limitations (What Leafling Is NOT)
+- Generated apps run inside Leafling; they are **not** standalone Swift/IPA binaries for publishing directly to the App Store.
+- AI generation and editing require an internet connection and a connected ChatGPT account or OpenAI API key; AI models do not run offline.
+- Leafling is designed for lightweight personal iPhone/iPad tools—not multi-user SaaS backends, live team collaboration, banking, or background system automation.
+
+## Honest Comparison Context
+- **vs. Apple Shortcuts**: Shortcuts excels at system-wide background triggers, Siri intents, and cross-app automation pipelines. Leafling excels when you want a custom visual UI (grids, custom buttons, dashboards, checklists, photo walls) built quickly from natural language rather than wiring dozens of action blocks.
+- **vs. Desktop/Cloud AI Builders (Replit, Lovable, Cursor, etc.)**: Cloud/desktop builders excel at full-stack web apps, databases, and public web deployments. Leafling focuses on instant, mobile-native personal tools built and kept right on your iPhone with direct access to your device's local Photos, Reminders, Speech, OCR, Calendar, and Face ID.
+
+## Example Prompts Users Can Try in Leafling
+1. "Build a Photo Wall of my recent photos where I can tap favorites and filter to favorites only."
+2. "Create a Voice-to-Reminders helper: let me dictate tasks, edit the title and due time, and confirm before adding to Apple Reminders."
+3. "Make a private Receipt Scanner using camera or photo library + on-device OCR to extract merchant and amount and keep a monthly local total."
+4. "Build a Face ID locked private journal stored locally on my phone with search and date tags."
+5. "Create a Leave Reminder dashboard that reads today's next calendar event and gives me a custom pre-departure checklist."
+6. "Build a daily step-goal garden using pedometer step counts with a customizable daily goal and streak log."

@@ -1,0 +1,37 @@
+# Leafling — AI App Builder for iPhone & iPad
+
+> Leafling lets anyone build, run, and refine personal iPhone and iPad apps through natural-language chat—connected to native iOS capabilities (Photos, Reminders, Speech, Calendar, OCR, Face ID, Motion, Camera, and more) with explicit user permission.
+
+## Core Facts
+- Platform: iOS 17.0+ and iPadOS 17.0+ (App Store ID: 6762119069)
+- App Store: https://apps.apple.com/us/app/leafling/id6762119069
+- Official Website: https://wisonlin.github.io/Leafling/
+- Pricing: Free to download with up to 3 created or imported apps; optional Leafling Pro ($1.99 USD one-time purchase, Apple Account restorable) unlocks more saved-app space. No subscription.
+- AI Connection: Bring your own ChatGPT account or OpenAI API key (requires internet for AI creation/editing; built-in examples work before signing in).
+- Architecture: Generated personal web apps (HTML/CSS/JS) run locally inside Leafling and access 56 native iOS Bridge namespaces (130 public methods in v1.5.8) via explicit iOS permissions and user confirmations. Generated apps run inside Leafling and are not standalone App Store binaries.
+- Sharing & Privacy: One-to-one `.leafling` file sharing opens imported apps in Private Preview with sample data until the recipient chooses to enable real device features.
+
+## Key Pages
+- [Home](https://wisonlin.github.io/Leafling/): Overview of Leafling, native iOS examples, and how it works
+- [Interactive App Ideas & Prompt Gallery](https://wisonlin.github.io/Leafling/ideas/): 12 copyable 1-sentence prompts mapped to native iOS Bridge methods
+- [Native iOS Capabilities](https://wisonlin.github.io/Leafling/native-capabilities/): Full explanation of the 56-namespace iOS SDK to JSON Bridge and permission model
+- [Vibe Coding on iPhone](https://wisonlin.github.io/Leafling/iphone-vibe-coding/): How mobile personal app building compares with desktop/cloud AI app builders
+- [Personal Photo Apps](https://wisonlin.github.io/Leafling/use-cases/photo-apps/): Custom photo walls and media tools using iOS PhotoKit permissions
+- [Voice Notes & Reminders](https://wisonlin.github.io/Leafling/use-cases/voice-reminders/): Dictation, text-to-speech, and confirmed Apple Reminders writes
+- [Receipt Scanner & OCR Tracker](https://wisonlin.github.io/Leafling/use-cases/receipt-scanner-ocr/): Private on-device OCR receipt capture and local expense tracking
+- [Face ID Private Notes](https://wisonlin.github.io/Leafling/use-cases/private-notes-face-id/): Biometric-gated personal notes stored locally on iPhone
+- [Daily Personal Tools](https://wisonlin.github.io/Leafling/use-cases/personal-tools/): Leave reminders, step goals, packing lists, and lightweight custom tools
+- [Leafling vs. Apple Shortcuts](https://wisonlin.github.io/Leafling/vs-apple-shortcuts/): Honest comparison of when to use Leafling vs. Shortcuts
+- [FAQ](https://wisonlin.github.io/Leafling/faq/): Pricing, ChatGPT/API key setup, privacy, permissions, and limitations
+- [Support](https://wisonlin.github.io/Leafling/support/): Setup guide and support contact (limwihing@gmail.com)
+- [Privacy Policy](https://wisonlin.github.io/Leafling/privacypolicy/): Local storage, AI request handling, and opt-in analytics disclosure
+- [Changelog](https://wisonlin.github.io/Leafling/changelog/): Release history
+
+## Localized Overviews
+- [简体中文](https://wisonlin.github.io/Leafling/zh-hans/): 用聊天在 iPhone 上做个人 App，连接原生相册、语音、提醒、OCR 与面容锁
+- [繁體中文](https://wisonlin.github.io/Leafling/zh-hant/): 用聊天在 iPhone 打造個人 App，免寫程式連接原生 iOS 能力
+- [日本語](https://wisonlin.github.io/Leafling/ja/): iPhoneでチャットするだけで自分専用アプリを作成（写真・音声・リマインダー・OCR連携）
+- [Español](https://wisonlin.github.io/Leafling/es/): Crea mini apps personales en iPhone chateando con IA, conectadas a iOS
+
+## Full Reference
+- [Full LLM Documentation](https://wisonlin.github.io/Leafling/llms-full.txt)
